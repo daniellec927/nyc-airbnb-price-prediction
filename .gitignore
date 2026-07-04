@@ -12,3 +12,7 @@ venv/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Large datasets (download separately — see README)
+datasets/airbnb/AB_NYC_2019.csv
+datasets/housing/housing.csv

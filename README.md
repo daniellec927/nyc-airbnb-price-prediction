@@ -17,10 +17,14 @@ same workflow independently to **New York City Airbnb** listings to predict nigh
 
 ## Datasets
 
-- `datasets/housing/housing.csv` — California housing data (used for the introductory walkthrough).
-- `datasets/airbnb/AB_NYC_2019.csv` — [New York City Airbnb Open Data](https://www.kaggle.com/datasets/dgomonov/new-york-city-airbnb-open-data).
+The datasets are **not included** in this repository. To run the notebook, download them
+yourself and place them in the paths below:
 
-Both datasets are included in the repository, so the notebook runs without any extra setup.
+- `datasets/housing/housing.csv` — [California Housing Prices (Kaggle)](https://www.kaggle.com/datasets/camnugent/california-housing-prices), used for the introductory walkthrough.
+- `datasets/airbnb/AB_NYC_2019.csv` — [New York City Airbnb Open Data (Kaggle)](https://www.kaggle.com/datasets/dgomonov/new-york-city-airbnb-open-data).
+
+A small helper file, `datasets/housing/city_data.csv` (city coordinates used by the
+feature-augmentation example), is included in the repository.
 
 ## Tech stack
 
