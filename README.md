@@ -1,38 +1,27 @@
 # NYC Airbnb Price Prediction
 
-An end-to-end machine-learning project. It first walks through the standard data-science
-workflow on the **California housing** dataset — getting the data, exploring and visualizing
-it, preprocessing with scikit-learn pipelines, and training a model — and then applies the
-same workflow independently to **New York City Airbnb** listings to predict nightly price.
+Predicting nightly price for ~49,000 New York City Airbnb listings (2019 data).
 
-## Workflow
+*UCLA course project.*
 
-1. **Get the data** — load and inspect the dataset with pandas.
-2. **Visualize** — distributions, boxplots, geographic scatter maps, correlations, and
-   a scatter matrix of the key features.
-3. **Preprocess** — handle missing values, engineer new features with a custom
-   scikit-learn transformer, encode categoricals, and assemble a preprocessing pipeline.
-4. **Model** — split into train/test sets and fit a linear-regression model, evaluated
-   with mean squared error.
+## What's in it
 
-## Datasets
+- **Exploration:** price, reviews, and availability by borough and room type; a map of listings; correlations with price.
+- **Feature engineering:** a custom scikit-learn transformer that adds distance to Central Park, review frequency, and an availability ratio.
+- **Pipeline:** median imputation → feature augmentation → scaling, plus one-hot encoding for categorical features.
+- **Model:** a linear-regression baseline (train MSE 55,251, test MSE 38,779).
 
-The datasets are **not included** in this repository. To run the notebook, download them
-yourself and place them in the paths below:
+## Takeaway
 
-- `datasets/housing/housing.csv` — [California Housing Prices (Kaggle)](https://www.kaggle.com/datasets/camnugent/california-housing-prices), used for the introductory walkthrough.
-- `datasets/airbnb/AB_NYC_2019.csv` — [New York City Airbnb Open Data (Kaggle)](https://www.kaggle.com/datasets/dgomonov/new-york-city-airbnb-open-data).
+Linear regression underfits: both train and test MSE are high, so a linear model can't capture how price varies. Price is also heavily right-skewed, with a few very expensive listings. Next steps: a log-transformed price, outlier handling, and tree-based models.
 
-A small helper file, `datasets/housing/city_data.csv` (city coordinates used by the
-feature-augmentation example), is included in the repository.
+## Run it
 
-## Tech stack
-
-Python · scikit-learn · pandas · NumPy · SciPy · matplotlib
-
-## Getting started
+Download `AB_NYC_2019.csv` from [Kaggle](https://www.kaggle.com/datasets/dgomonov/new-york-city-airbnb-open-data) to `datasets/airbnb/`, then:
 
 ```bash
 pip install -r requirements.txt
-jupyter lab Project1.ipynb
+jupyter notebook nyc_airbnb_price_prediction.ipynb
 ```
+
+Python · pandas · NumPy · scikit-learn · matplotlib
